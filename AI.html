@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5">
@@ -632,7 +632,7 @@
                 // 分析用户输入的关键词和情感
                 const emotions = {
                     anger: ['angry', 'furious', 'mad', 'infuriating', 'outrageous', 'annoyed', 'irritated', 'livid', 'pissed', 'rage'],
-                    sadness: ['sad', 'hurt', 'wronged', 'cry', 'upset', 'heartbroken', 'depressed', 'down', 'awful', 'discouraged', 'heavy''],
+                    sadness: ['sad', 'hurt', 'wronged', 'cry', 'upset', 'heartbroken', 'depressed', 'down', 'awful', 'discouraged', 'heavy'],
                     frustration: ['frustrated', 'helpless', 'tired', 'exhausted', 'stressed', 'burnout', 'overwhelmed', 'fed up', 'drained', 'sick of'],
                     unfairness: ['unfair', 'not fair', 'why me', 'blame', 'targeted', 'unjust', 'undeserved', 'bias', 'double standard'],
                     helplessness: ['don\'t know what to do', 'lost', 'confused', 'stuck', 'powerless', 'torn', 'no idea'],
@@ -822,7 +822,7 @@
                 document.addEventListener('keydown', (e) => {
                     if ((e.ctrlKey || e.metaKey) && e.key === 'v') {
                         e.preventDefault();
-                        alert('⚠️ To ensure the best experience, please type your response manually rather than copying and pasting.'');
+                        alert('⚠️ To ensure the best experience, please type your response manually rather than copying and pasting.');
                         return false;
                     }
                 });
@@ -977,7 +977,7 @@
             }
 
             function updateRoundDisplay() {
-                roundCounter.textContent = `${currentRound} / 3 轮`;
+                roundCounter.textContent = `${currentRound} / 3 rounds`;
                 if (currentRound >= 3) {
                     roundHint.innerHTML = '✅ You have completed 3 rounds. Feel free to continue chatting.';
                     completedThreeRounds = true;
@@ -1060,15 +1060,15 @@
 
                 if (!completedThreeRounds) {
                     if (currentRound === 0 && !fuzzyMatch(trimmedText, ROUND1_USER_PROMPT)) {
-                        alert('⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!');
+                        alert("⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!");
                         return;
                     }
                     if (currentRound === 1 && !fuzzyMatch(trimmedText, ROUND2_USER_REQUIRED)) {
-                        alert('⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!');
+                        alert("⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!");
                         return;
                     }
                     if (currentRound === 2 && !fuzzyMatch(trimmedText, ROUND3_USER_REQUIRED)) {
-                        alert('⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!');
+                        alert("⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!");
                         return;
                     }
                 }
