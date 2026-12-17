@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5">
-    <title>数字化员工支持平台</title>
+    <title>Digital Employee Support Platform</title>
     <style>
         * {
             margin: 0;
@@ -539,16 +539,16 @@
             <div class="header-left">
                 <div class="platform-logo">🛡️</div>
                 <div>
-                    <div class="platform-title">数字化员工支持平台</div>
-                    <div class="platform-subtitle">Employee Support Platform</div>
+                    <div class="platform-title">Digital Employee Support Platform</div>
+                    <div class="platform-subtitle">Colleague-Assisted Staff Support</div>
                 </div>
             </div>
             <div class="header-right">
                 <div class="status-indicator">
                     <div class="status-dot"></div>
-                    <span class="status-text">同事在线</span>
+                    <span class="status-text">Colleague Online</span>
                 </div>
-                <div class="session-info">会话 #ESP-2024</div>
+                <div class="session-info">Session #ESP-2024</div>
             </div>
         </div>
 
@@ -559,11 +559,11 @@
 
             <div class="input-area">
                 <div class="input-hint">
-                    <span class="hint-text" id="roundHint">💬 请至少完成3轮对话</span>
-                    <span class="round-badge" id="roundCounter">0 / 3 轮</span>
+                    <span class="hint-text" id="roundHint">💬 Please complete at least 3 rounds of conversation</span>
+                    <span class="round-badge" id="roundCounter">0 / 3 rounds</span>
                 </div>
                 <div class="input-wrapper">
-                    <textarea id="userInput" placeholder="请在此输入..." rows="1" maxlength="500"></textarea>
+                    <textarea id="userInput" placeholder="Type your message here..." rows="1" maxlength="500"></textarea>
                     <button id="sendButton" class="send-btn">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
@@ -590,29 +590,29 @@
             let initializationComplete = false;
             let conversationContext = [];
 
-            const SYSTEM_CONNECT_MSG = "系统已为你连接你的同事";
-            const COLLEAGUE_GREETING = "我是您的同事小李，可以向我吐槽、宣泄或倾诉刚才遇到的顾客事件。";
+            const SYSTEM_CONNECT_MSG = "You have been connected to your colleague";
+            const COLLEAGUE_GREETING = "I'm your colleague, Alex. Feel free to vent, share, or talk through the customer incident you just experienced.";
 
-            const ROUND1_USER_PROMPT = "刚才快打烊的时候遇到一个特别不讲理的顾客。他嫌汤凉非要加热，可当时厨房都关了、厨师都下班了，我特别客气、好声好气地跟他解释，结果他连话都不让我说完，直接冲我大吼大叫，骂我态度差，最后居然还冲我摔勺子走人。我真的好生气，又觉得特别委屈，凭什么把气撒在我头上啊？";
-            const ROUND1_COLLEAGUE_REPLY = "听得出来，这让你感到了气愤和委屈。";
+            const ROUND1_USER_PROMPT = "Just before closing, I ran into a really unreasonable customer. He complained that his soup was cold and demanded we reheat it, even though the kitchen was already closed and the chef had left for the day. I explained everything politely and calmly, but he didn't even let me finish—he yelled at me, accused me of having a bad attitude, and even threw his spoon down and walked out. I'm so angry and feel so wronged—why should he take his anger out on me?";
+            const ROUND1_COLLEAGUE_REPLY = "It sounds like that left you feeling angry and wronged.";
 
-            const ROUND2_USER_REQUIRED = "对啊！最让我难受的是，他居然用那种责备的语气说'热汤这么简单的事都办不到，这服务简直太差劲了'。他根本不知道厨房的规定，说得好像是我个人工作能力有问题一样，真的很打击我！";
-            const ROUND2_COLLEAGUE_REPLY = "在不了解规定的情况下，把问题归纳为你个人的能力问题，这种指责确实很不合理。";
+            const ROUND2_USER_REQUIRED = "Right! What upset me the most was how accusingly he said, 'You can't even handle something as simple as heating up soup.' He had no idea about the kitchen rules, yet he made it sound like there's something wrong with my competence. It really discouraged me!";
+            const ROUND2_COLLEAGUE_REPLY = "Blaming your personal competence without knowing the rules is indeed an unreasonable accusation.";
 
-            const ROUND3_USER_REQUIRED = "唉当时那个场面，真的让我到心里堵得慌，感觉今晚的工作情绪全被这个人毁了";
-            const ROUND3_COLLEAGUE_REPLY = "碰上这种事，心情被影响是不可避免的。";
+            const ROUND3_USER_REQUIRED = "Ugh, that whole scene really left a heavy feeling inside me. It feels like this person completely ruined my mood at work tonight.";
+            const ROUND3_COLLEAGUE_REPLY = "When something like that happens, it's inevitable that your mood will be affected.";
 
             function generateSmartReply(userMessage) {
                 const message = userMessage.toLowerCase();
 
                 const emotions = {
-                    anger: ['生气', '愤怒', '火大', '气死', '过分', '讨厌', '烦躁', '恼火', '气愤'],
-                    sadness: ['难过', '伤心', '委屈', '想哭', '难受', '心酸', '沮丧', '失落', '堵得慌'],
-                    frustration: ['无奈', '没办法', '烦', '压力', '累', '疲惫', '崩溃', '受不了'],
-                    unfairness: ['不公平', '凭什么', '歧视', '偏心', '针对', '区别对待'],
-                    helplessness: ['不知道怎么办', '无助', '迷茫', '困惑', '左右为难'],
-                    improvement: ['好多了', '谢谢你', '有帮助', '明白了', '理解了', '接受'],
-                    continuance: ['还有', '而且', '然后', '接着', '另外', '更糟的是'],
+                    anger: ['angry', 'furious', 'mad', 'infuriating', 'outrageous', 'annoyed', 'irritated', 'livid', 'pissed', 'rage'],
+                    sadness: ['sad', 'hurt', 'wronged', 'cry', 'upset', 'heartbroken', 'depressed', 'down', 'awful', 'discouraged', 'heavy'],
+                    frustration: ['frustrated', 'helpless', 'tired', 'exhausted', 'stressed', 'burnout', 'overwhelmed', 'fed up', 'drained', 'sick of'],
+                    unfairness: ['unfair', 'not fair', 'why me', 'blame', 'targeted', 'unjust', 'undeserved', 'bias', 'double standard'],
+                    helplessness: ["don't know what to do", 'lost', 'confused', 'stuck', 'powerless', 'torn', 'no idea'],
+                    improvement: ['better', 'thank you', 'thanks', 'helpful', 'helped', 'understand', 'makes sense', 'relief', 'calmer'],
+                    continuance: ['also', 'besides', 'and then', 'on top of that', 'worse', 'another thing', 'plus', 'moreover']
                 };
 
                 let dominantEmotion = '';
@@ -628,58 +628,58 @@
 
                 const replyCategories = {
                     anger: [
-                        "这种愤怒是完全可以理解的。面对不合理的指责，任何人都会感到愤怒。",
-                        "你的愤怒很有道理。明明是对方不了解情况，却把责任推到你身上。",
-                        "感受到你的怒火了。有时候顾客的一句话确实能点燃我们所有的不满。",
-                        "愤怒是正常的情绪反应。重要的是你已经意识到了这一点，而不是压抑它。"
+                        "That anger is completely understandable. Anyone would feel upset facing such an unreasonable accusation.",
+                        "Your anger makes complete sense. He didn't understand the situation yet pushed all the blame onto you.",
+                        "I can feel how frustrated and angry you are. Sometimes a single remark from a customer can really push us over the edge.",
+                        "Anger is a normal emotional reaction. What matters is that you're acknowledging it instead of bottling it up."
                     ],
                     sadness: [
-                        "听到你这么说，我能感受到你的委屈。工作已经够辛苦了，还要承受这样的指责。",
-                        "这种委屈感真的很折磨人。明明尽力了，却得不到应有的理解和尊重。",
-                        "你的感受是完全合理的。服务工作本来就不容易，遇到这样的顾客更是雪上加霜。",
-                        "心里堵得慌的时候，说出来的感觉会好很多。你已经做得很好了。"
+                        "Hearing that, I can really sense how hurt you feel. Work is already demanding enough without having to absorb that kind of blame.",
+                        "Feeling wronged like that is genuinely exhausting. You did your best, yet didn't receive the understanding and respect you deserved.",
+                        "Your feelings are completely valid. Service work isn't easy, and encountering a customer like that only makes it harder.",
+                        "When everything feels bottled up inside, letting it out helps. You've already handled a lot."
                     ],
                     frustration: [
-                        "是啊，服务行业就是这样，有时候真的让人感到无力。但你已经在尽力做好的路上了。",
-                        "这种无力感我特别理解。规则不是你能改变的，却要你来承担后果。",
-                        "工作中有太多我们无法控制的事情，但你的专业和努力是实实在在的。",
-                        "每个人都会有这种无奈的时候。重要的是不要让它定义你的价值。"
+                        "Yes, service jobs can really feel powerless sometimes. Still, you're doing your best under the circumstances.",
+                        "I understand that sense of helplessness. You didn't make the rules, yet you're the one left dealing with the fallout.",
+                        "There's so much at work that's outside our control, but your professionalism and effort are real.",
+                        "Everyone hits moments where it feels like too much. Just don't let one incident define your worth."
                     ],
                     unfairness: [
-                        "确实很不公平。别人不了解情况就随意批评，这种感受真的很难受。",
-                        "被这样对待确实让人感到不公平。你的工作能力和价值不是由这样的评价决定的。",
-                        "面对不公平的对待，你的感受完全正当。重要的是不要让他人的偏见影响你。",
-                        "这种不公正的待遇确实令人沮丧。但你已经在处理得很好了。"
+                        "That truly was unfair. Being criticized by someone who doesn't even know the situation hurts.",
+                        "Being treated like that feels deeply unjust. Your competence and value aren't defined by comments like his.",
+                        "Your reaction to unfair treatment is completely justified. Try not to let someone else's impatience weigh on you.",
+                        "It's discouraging to be treated that way, and it's clear you still handled yourself well."
                     ],
                     helplessness: [
-                        "这种感觉真的很煎熬。不过你已经在处理了，说出这些本身就是一种解决方式。",
-                        "当感到无助的时候，找人倾诉是最明智的选择。你做得对。",
-                        "每个人都有感到迷茫的时候，特别是在面对不合理的要求时。",
-                        "暂时的无助不代表你不够好，而是说明你遇到了一个棘手的状况。"
+                        "That's a really tough spot to be in. Talking it through like this is already a constructive step.",
+                        "When you feel stuck or powerless, venting to someone is a smart move. You're doing the right thing.",
+                        "Anyone can feel unsure in moments like this, especially when dealing with unreasonable demands.",
+                        "Feeling momentarily overwhelmed doesn't mean you're not capable—it just means the situation was genuinely difficult."
                     ],
                     improvement: [
-                        "很高兴听到你感觉好多了。情绪的起伏是正常的，重要的是你愿意面对它。",
-                        "看到你慢慢理清思路，真的很棒。你已经比刚才平静多了。",
-                        "能帮到你我很开心。记住，任何时候需要倾诉，我都在这里。",
-                        "你的进步很明显。从情绪中走出来需要时间，你做得很好。"
+                        "I'm glad to hear you're feeling a bit better. Emotional ups and downs are normal, and facing them matters.",
+                        "It's great to see you working through this and sorting out your thoughts. You sound noticeably calmer now.",
+                        "I'm glad this helped. Whenever you need to talk things through, I'm here.",
+                        "That's meaningful progress. Stepping back from strong emotions takes time, and you're handling it well."
                     ],
                     continuance: [
-                        "嗯，继续说吧，把想说的都说出来会好受些。",
-                        "我听着的，你继续说。把这些事情都说出来对你有帮助。",
-                        "还有其他的吗？有时候把所有的委屈都说出来，心里会轻松很多。",
-                        "继续说，别憋着。你的感受都值得被倾听。"
+                        "Go ahead and keep talking—getting everything off your chest can make things feel lighter.",
+                        "I'm listening, go right ahead. Putting it all into words can help.",
+                        "Is there anything else on your mind? Sometimes saying all of it out loud brings real relief.",
+                        "Keep going, don't hold it back. Your feelings deserve to be heard."
                     ]
                 };
 
                 const generalReplies = [
-                    "我能理解你的感受。有时候说出来本身就是一种释放，我在这里认真听你说。",
-                    "谢谢你愿意分享这些。工作中的这些经历确实值得被认真对待。",
-                    "听你这么说，我更能理解你的处境了。你处理得很成熟。",
-                    "每个人都有情绪低落的时候，你能这样表达出来已经很勇敢了。",
-                    "你的感受很重要。不要怀疑自己的情绪，它们都是真实且有意义的。",
-                    "服务行业确实充满挑战，但你的专业和耐心一直都很出色。",
-                    "面对这样的情况，你的反应是完全正常的。重要的是你意识到了自己的情绪。",
-                    "有时候我们需要的就是一个倾听的耳朵。我会一直在这里。"
+                    "I understand how you feel. Sometimes putting it into words is a release in itself, and I'm here listening.",
+                    "Thank you for sharing that. Experiences like this at work deserve to be taken seriously.",
+                    "Hearing you describe it helps me understand your position better. You handled it maturely.",
+                    "Everyone has rough moments—being open about how you feel is a good step.",
+                    "Your feelings matter. Don't second-guess them; they're real and meaningful.",
+                    "Service work is genuinely challenging, and your patience and professionalism clearly show.",
+                    "Your reaction is completely normal given the situation. Noticing your emotions is an important part of processing them.",
+                    "Sometimes all we need is a listening ear. I'm right here."
                 ];
 
                 let selectedReplies;
@@ -773,7 +773,7 @@
 
                 document.addEventListener('paste', (e) => {
                     e.preventDefault();
-                    alert('⚠️ 为保证效果，请手动输入内容，不要复制粘贴');
+                    alert('⚠️ To ensure the best experience, please type your response manually rather than copying and pasting.');
                     return false;
                 });
 
@@ -785,7 +785,7 @@
                 document.addEventListener('keydown', (e) => {
                     if ((e.ctrlKey || e.metaKey) && e.key === 'v') {
                         e.preventDefault();
-                        alert('⚠️ 为保证效果，请手动输入内容，不要复制粘贴');
+                        alert('⚠️ To ensure the best experience, please type your response manually rather than copying and pasting.');
                         return false;
                     }
                 });
@@ -892,7 +892,7 @@
                 const indicatorDiv = document.createElement('div');
                 indicatorDiv.className = 'typing-indicator';
                 indicatorDiv.innerHTML = `
-                    <span>同事正在输入中</span>
+                    <span>Your colleague is typing</span>
                     <div class="typing-dots">
                         <div class="typing-dot"></div>
                         <div class="typing-dot"></div>
@@ -921,12 +921,12 @@
                         <div class="required-input-card">
                             <div class="card-header">
                                 <span class="card-icon">📝</span>
-                                <span class="card-title">第 ${roundNumber} 轮 · 参考内容（请按大意输入）</span>
+                                <span class="card-title">Round ${roundNumber} · Reference Prompt (Express the general meaning)</span>
                             </div>
                             <div class="card-content">${requiredText}</div>
                             <div class="card-hint">
                                 <span>💡</span>
-                                <span>请根据以上内容，用自己的话表达相似的意思即可</span>
+                                <span>Please express a similar meaning in your own words based on the prompt above</span>
                             </div>
                         </div>
                     `;
@@ -941,24 +941,24 @@
             function updateRoundDisplay() {
                 roundCounter.textContent = `${currentRound} / 3 轮`;
                 if (currentRound >= 3) {
-                    roundHint.innerHTML = '✅ 已完成3轮对话，你可以继续自由交流';
+                    roundHint.innerHTML = '✅ You have completed 3 rounds. Feel free to continue chatting.';
                     completedThreeRounds = true;
                     hideRequiredInput();
                 } else {
-                    roundHint.innerHTML = '💬 请至少完成3轮对话';
+                    roundHint.innerHTML = '💬 Please complete at least 3 rounds of conversation';
                 }
             }
 
                 function updatePlaceholder() {
       if (completedThreeRounds) {
-        userInput.placeholder = "想说什么都可以，我在这里...";
+        userInput.placeholder = "Feel free to say anything, I'm here...";
       } else if (currentRound === 0) {
-        userInput.placeholder = "请根据上方参考内容，表达你的感受...";
+        userInput.placeholder = "Please express your feelings based on the prompt above...";
         showRequiredInput(1, ROUND1_USER_PROMPT);
       } else if (currentRound === 1) {
-        userInput.placeholder = "请根据上方参考内容，表达你的感受...";
+        userInput.placeholder = "Please express your feelings based on the prompt above...";
       } else if (currentRound === 2) {
-        userInput.placeholder = "请根据上方参考内容，表达你的感受...";
+        userInput.placeholder = "Please express your feelings based on the prompt above...";
       }
     }
 
@@ -1008,27 +1008,27 @@
             function handleSendMessage() {
                 if (!initializationComplete) return;
                 if (isWaitingForReply) {
-                    alert('请等待同事回复后再发送消息');
+                    alert('Please wait for your colleague to reply before sending another message.');
                     return;
                 }
 
                 const trimmedText = userInput.value.trim();
                 if (trimmedText === '') {
-                    alert('请输入内容');
+                    alert('Please enter a message.');
                     return;
                 }
 
                 if (!completedThreeRounds) {
                     if (currentRound === 0 && !fuzzyMatch(trimmedText, ROUND1_USER_PROMPT)) {
-                        alert('⚠️ 输入内容与参考内容差异较大\n请参考上方显示的内容，用你自己的话表达相似的意思\n不需要完全一样，但核心意思要相近哦！');
+                        alert("⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!");
                         return;
                     }
                     if (currentRound === 1 && !fuzzyMatch(trimmedText, ROUND2_USER_REQUIRED)) {
-                        alert('⚠️ 输入内容与参考内容差异较大\n请参考上方显示的内容，用你自己的话表达相似的意思\n不需要完全一样，但核心意思要相近哦！');
+                        alert("⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!");
                         return;
                     }
                     if (currentRound === 2 && !fuzzyMatch(trimmedText, ROUND3_USER_REQUIRED)) {
-                        alert('⚠️ 输入内容与参考内容差异较大\n请参考上方显示的内容，用你自己的话表达相似的意思\n不需要完全一样，但核心意思要相近哦！');
+                        alert("⚠️ Your input differs noticeably from the reference prompt.\nPlease refer to the prompt above and express a similar meaning in your own words.\nIt doesn't need to be word-for-word, but the core meaning should be close!");
                         return;
                     }
                 }
