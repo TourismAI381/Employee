@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5">
@@ -485,7 +485,7 @@
                     <div class="status-dot"></div>
                     <span class="status-text">AI Assistant Online</span>
                 </div>
-                <div class="session-info">session-info #ESP-2024</div>
+                <div class="session-info">Session #ESP-2024</div>
             </div>
         </div>
 
@@ -502,7 +502,7 @@
                 </div>
                 <div class="input-wrapper">
                     <textarea id="userInput" placeholder="Please describe your feelings and thoughts in detail (at least 50 characters per message)..." rows="1"></textarea>
-                    <button id="sendButton" class="send-btn">
+                    <button id="sendButton" class="send-btn" aria-label="Send message">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                         </svg>
@@ -573,11 +573,22 @@
             }
         }
 
+        function hasKeyword(text, keywords) {
+            for (var i = 0; i < keywords.length; i++) {
+                var escaped = keywords[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                var regex = new RegExp('\\b' + escaped + '\\b', 'i');
+                if (regex.test(text)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         function getSmartReply(msg) {
-            var m = msg;
+            var m = msg.toLowerCase();
             var replies = generalReplies;
 
-           if (hasKeyword(m, ["angry", "furious", "mad", "infuriating", "rage", "livid", "pissed"])) {
+            if (hasKeyword(m, ["angry", "furious", "mad", "infuriating", "rage", "livid", "pissed"])) {
                 replies = [
                     "That anger is completely understandable.",
                     "Your anger makes complete sense.",
@@ -706,7 +717,7 @@
                     bb.textContent += text[idx];
                     idx++;
                     scrollToBottom();
-                    setTimeout(typeNext, 30 + Math.floor(Math.random() * 40));
+                    setTimeout(typeNext, 20 + Math.floor(Math.random() * 20));
                 } else {
                     scrollToBottom();
                     fullTranscript += OTHER_NAME + ': ' + text + '\n';
