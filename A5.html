@@ -609,3 +609,311 @@
                     "Service work can just be frustrating like that sometimes.",
                     "When you're short-staffed, nobody can really do much about it."
                 ];
+} else if (hasKeyword(m, ["unfair", "not fair", "why me", "unjust", "undeserved"])) {
+                replies = [
+                    "True—that wouldn't be fair to anyone.",
+                    "It clearly wasn't your fault, yet you're the one stuck dealing with it.",
+                    "It's just bad luck running into something like that—nothing you can do."
+                ];
+            } else if (hasKeyword(m, ["better", "thank you", "thanks", "helpful", "relieved", "calmer"])) {
+                replies = [
+                    "Okay, good to hear.",
+                    "As long as you're settling down a bit.",
+                    "No worries—good that you got it out.",
+                    "Good that you're okay now—don't overthink it."
+                ];
+            } else if (hasKeyword(m, ["also", "besides", "moreover", "and then", "on top of that", "plus", "another thing"])) {
+                replies = [
+                    "Okay, go ahead.",
+                    "What else? Go ahead.",
+                    "I'm listening, keep going."
+                ];
+            }
+
+            var recent = conversationContext.slice(-3);
+            var available = [];
+            for (var i = 0; i < replies.length; i++) {
+                if (recent.indexOf(replies[i]) === -1) {
+                    available.push(replies[i]);
+                }
+            }
+            if (available.length === 0) { available = generalReplies; }
+
+            var pick = available[Math.floor(Math.random() * available.length)];
+            conversationContext.push(pick);
+            if (conversationContext.length > 10) {
+                conversationContext = conversationContext.slice(-10);
+            }
+            return pick;
+        }
+
+        function createMsgRow(role, name) {
+            var row = document.createElement('div');
+            row.className = 'message-row ' + (role === 'user' ? 'user' : MESSAGE_CLASS);
+
+            var aw = document.createElement('div');
+            aw.className = 'avatar-wrapper';
+
+            var av = document.createElement('div');
+            av.className = 'avatar ' + (role === 'user' ? 'user-avatar' : AVATAR_CLASS);
+
+            var nm = document.createElement('div');
+            nm.className = 'avatar-name';
+            nm.textContent = (role === 'user' ? 'Me' : OTHER_NAME);
+
+            aw.appendChild(av);
+            aw.appendChild(nm);
+
+            var mc = document.createElement('div');
+            mc.className = 'message-content';
+
+            var bb = document.createElement('div');
+            bb.className = 'bubble';
+
+            mc.appendChild(bb);
+
+            if (role === 'user') {
+                row.appendChild(mc);
+                row.appendChild(aw);
+            } else {
+                row.appendChild(aw);
+                row.appendChild(mc);
+            }
+
+            return { row: row, bubble: bb };
+        }
+
+        function appendSystemMsg(text) {
+            var container = $('messagesContainer');
+            if (!container) { return; }
+            var div = document.createElement('div');
+            div.className = 'system-message';
+            div.innerHTML = '<div class="system-badge"><span>🔗</span><span>' + text + '</span></div>';
+            container.appendChild(div);
+            scrollToBottom();
+            fullTranscript += 'System: ' + text + '\n';
+        }
+
+        function appendUserMsg(text) {
+            var container = $('messagesContainer');
+            if (!container) { return; }
+            var r = createMsgRow('user', 'Me');
+            r.bubble.textContent = text;
+            container.appendChild(r.row);
+            scrollToBottom();
+            fullTranscript += 'Employee: ' + text + '\n';
+        }
+
+        function appendOtherMsg(text, cb) {
+            var container = $('messagesContainer');
+            if (!container) { return; }
+            var r = createMsgRow('other', OTHER_NAME);
+            container.appendChild(r.row);
+
+            var idx = 0;
+            var bb = r.bubble;
+            bb.textContent = '';
+
+            function typeNext() {
+                if (idx < text.length) {
+                    bb.textContent += text[idx];
+                    idx++;
+                    scrollToBottom();
+                    setTimeout(typeNext, 20 + Math.floor(Math.random() * 20));
+                } else {
+                    scrollToBottom();
+                    fullTranscript += OTHER_NAME + ': ' + text + '\n';
+                    if (cb) { cb(); }
+                }
+            }
+            typeNext();
+        }
+
+        function showTyping() {
+            var container = $('messagesContainer');
+            if (!container) { return; }
+
+            var row = document.createElement('div');
+            row.className = 'message-row ' + MESSAGE_CLASS;
+            row.id = 'typingRow';
+
+            var aw = document.createElement('div');
+            aw.className = 'avatar-wrapper';
+
+            var av = document.createElement('div');
+            av.className = 'avatar ' + AVATAR_CLASS;
+
+            var nm = document.createElement('div');
+            nm.className = 'avatar-name';
+            nm.textContent = OTHER_NAME;
+
+            aw.appendChild(av);
+            aw.appendChild(nm);
+
+            var ind = document.createElement('div');
+            ind.className = 'typing-indicator';
+            ind.innerHTML = '<span>' + TYPING_TEXT + '</span><div class="typing-dots"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+
+            row.appendChild(aw);
+            row.appendChild(ind);
+            container.appendChild(row);
+            scrollToBottom();
+        }
+
+        function removeTyping() {
+            var row = document.getElementById('typingRow');
+            if (row && row.parentNode) {
+                row.parentNode.removeChild(row);
+            }
+        }
+
+        function updateRound() {
+            var counter = $('roundCounter');
+            var hint = $('roundHint');
+            if (!counter || !hint) { return; }
+            if (completedThreeRounds) {
+                counter.textContent = "Completed";
+                hint.textContent = "All 3 rounds are complete. You can continue chatting freely (at least " + MIN_CHARS + " characters per message).";
+            } else {
+                counter.textContent = "Round " + (currentRound + 1) + " / " + totalRounds;
+                hint.textContent = "Please share your feelings freely (at least " + MIN_CHARS + " characters per message)";
+            }
+        }
+
+        function setInput(on) {
+            var btn = $('sendButton');
+            var inp = $('userInput');
+            if (!btn || !inp) { return; }
+            if (on) {
+                btn.classList.remove('disabled');
+                inp.disabled = false;
+            } else {
+                btn.classList.add('disabled');
+                inp.disabled = true;
+            }
+        }
+
+        function saveChatHistory() {
+            if (typeof Credamo !== 'undefined' && Credamo.setFixedVar) {
+                Credamo.setFixedVar('chathistory', fullTranscript);
+            }
+            var hiddenInput = $('chathistory');
+            if (hiddenInput) {
+                hiddenInput.value = fullTranscript;
+            }
+        }
+
+        function sendReply(text, cb) {
+            showTyping();
+            setInput(false);
+            isWaitingForReply = true;
+            setTimeout(function() {
+                removeTyping();
+                appendOtherMsg(text, function() {
+                    saveChatHistory();
+                    setInput(true);
+                    var inp = $('userInput');
+                    if (inp) { inp.focus(); }
+                    isWaitingForReply = false;
+                    if (cb) { cb(); }
+                });
+            }, 1500 + Math.random() * 1000);
+        }
+
+        function handleSend() {
+            if (!initializationComplete) { return; }
+            if (isWaitingForReply) { return; }
+
+            var inp = $('userInput');
+            if (!inp) { return; }
+
+            var text = inp.value.trim();
+            if (text === '') { return; }
+
+            if (text.length < MIN_CHARS) {
+                alert("To ensure a meaningful venting experience, please enter at least " + MIN_CHARS + " characters. Current count: " + text.length + " characters.");
+                return;
+            }
+
+            userRoundInputs.push(text);
+            conversationContext.push(text);
+            if (conversationContext.length > 20) {
+                conversationContext = conversationContext.slice(-20);
+            }
+
+            appendUserMsg(text);
+            saveChatHistory();
+            inp.value = '';
+            updateCharCount();
+            inp.style.height = 'auto';
+
+            var reply = '';
+
+            if (!completedThreeRounds) {
+                reply = OTHER_REPLIES[currentRound];
+                sendReply(reply, function() {
+                    currentRound++;
+                    if (currentRound >= totalRounds) {
+                        completedThreeRounds = true;
+                    }
+                    updateRound();
+                });
+            } else {
+                reply = getSmartReply(text);
+                currentRound++;
+                updateRound();
+                sendReply(reply);
+            }
+        }
+
+        function onUserInput() {
+            updateCharCount();
+            var inp = $('userInput');
+            if (inp) {
+                inp.style.height = 'auto';
+                inp.style.height = Math.min(inp.scrollHeight, 100) + 'px';
+            }
+        }
+
+        function onKeyDown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSend();
+            }
+        }
+
+        (function() {
+            setTimeout(function() {
+                appendSystemMsg(SYSTEM_CONNECT_MSG);
+            }, 500);
+
+            setTimeout(function() {
+                appendOtherMsg(OTHER_GREETING, function() {
+                    updateRound();
+                    setInput(true);
+                    var inp = $('userInput');
+                    var btn = $('sendButton');
+                    if (inp) {
+                        inp.addEventListener('input', onUserInput);
+                        inp.addEventListener('keydown', onKeyDown);
+
+                        inp.addEventListener('paste', function(e) {
+                            e.preventDefault();
+                            alert("To ensure a meaningful venting experience, please type your response manually rather than copying and pasting.");
+                        });
+                        inp.addEventListener('drop', function(e) {
+                            e.preventDefault();
+                        });
+
+                        inp.focus();
+                    }
+                    if (btn) {
+                        btn.addEventListener('click', handleSend);
+                    }
+                    initializationComplete = true;
+                });
+            }, 1500);
+        })();
+    </script>
+</body>
+</html>
